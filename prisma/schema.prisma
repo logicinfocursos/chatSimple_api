@@ -1,0 +1,18 @@
+// Prisma schema para armazenar mensagens
+// Rodar: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Mensagem {
+  id        Int      @id @default(autoincrement())
+  texto     String
+  tipo      String   // 'enviada' ou 'recebida'
+  createdAt DateTime @default(now())
+}
